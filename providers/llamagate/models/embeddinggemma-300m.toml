@@ -1,0 +1,21 @@
+name = "EmbeddingGemma 300M"
+release_date = "2024-06-27"
+last_updated = "2024-06-27"
+attachment = false
+reasoning = false
+temperature = false
+tool_call = false
+structured_output = false
+open_weights = true
+
+[cost]
+input = 0.02
+output = 0.00
+
+[limit]
+context = 2_048
+output = 768
+
+[modalities]
+input = ["text"]
+output = ["text"]
