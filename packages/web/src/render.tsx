@@ -178,6 +178,10 @@ const getModalityIcon = (modality: string) => {
 const renderCost = (cost?: number) => {
   return cost === undefined ? "-" : `$${cost.toFixed(2)}`;
 };
+const renderUsageBasedCost = (cost?: number) => {
+  return cost === undefined ? "-" : `${cost.toFixed(2)}x`;
+};
+
 
 export const Rendered = renderToString(
   <Fragment>
@@ -427,8 +431,8 @@ export const Rendered = renderToString(
                       )}
                     </div>
                   </td>
-                  <td>{renderCost(model.cost?.input)}</td>
-                  <td>{renderCost(model.cost?.output)}</td>
+                  <td>{providerId == "github-copilot" ? renderUsageBasedCost(model.cost?.input) : renderCost(model.cost?.input)}</td>
+                  <td>{providerId == "github-copilot" ? renderUsageBasedCost(model.cost?.output) : renderCost(model.cost?.output)}</td>
                   <td>{renderCost(model.cost?.reasoning)}</td>
                   <td>{renderCost(model.cost?.cache_read)}</td>
                   <td>{renderCost(model.cost?.cache_write)}</td>

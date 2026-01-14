@@ -21,3 +21,7 @@ output = 16_000
 [modalities]
 input = ["text", "image"]
 output = ["text"]
+
+[cost]
+input = 10
+output = 10
