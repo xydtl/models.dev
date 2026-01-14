@@ -210,12 +210,14 @@ export const Rendered = renderToString(
           <input type="text" id="search" placeholder="Search models" />
           <span class="search-shortcut">⌘K</span>
         </div>
+        <button id="filter-selected" disabled>Show Selected Only</button>
         <button id="help">How to use</button>
       </div>
     </header>
     <table>
       <thead>
         <tr>
+          <th style="width:32px;"><input type="checkbox" id="select-all" aria-label="Select all models" /></th>
           <th class="sortable" data-type="text">
             Provider <span class="sort-indicator"></span>
           </th>
@@ -354,7 +356,10 @@ export const Rendered = renderToString(
                 modelA.name.localeCompare(modelB.name)
               )
               .map(([modelId, model]) => (
-                <tr key={`${providerId}-${modelId}`}>
+                <tr key={`${providerId}-${modelId}`} data-provider-id={providerId} data-model-id={modelId}>
+                  <td>
+                    <input type="checkbox" class="row-checkbox" aria-label="Select model" tabindex="0" />
+                  </td>
                   <td>
                     <div class="provider-cell">
                       {renderProviderLogo(providerId)}
@@ -570,5 +575,6 @@ export const Rendered = renderToString(
         </a>
       </div>
     </dialog>
+
   </Fragment>
 );
